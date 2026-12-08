@@ -1,27 +1,30 @@
 # Human-in-the-loop Fairness: Integrating Stakeholder Feedback to Incorporate Fairness Perspectives in Responsible AI - USER STUDY 1
-This repository constitutes a supplementary material for the paper "Human-in-the-loop Fairness: Integrating Stakeholder Feedback to Incorporate Fairness Perspectives in Responsible AI".
+This repository contains the supplementary material for the paper: 
 
-It contains the:
+Taka E, Nakao Y, Sonoda R, Yokota T, Luo L, Stumpf S. *Human-in-the-loop Fairness: Integrating Stakeholder Feedback to Incorporate Fairness Perspectives in Responsible AI*. ACM Trans. Interact. Intell. Syst. (2026)
 
-- code of the AI model (XGboost) trained and used to collect feedback from real users with the aim to fix fairness issues in loan application decisions. The code includes how we preprocessed the "Home Credit Default Risk" dataset (https://www.kaggle.com/competitions/home-credit-default-risk/data), trained the model, and prepared the data shown to participants to collect feedback.
+The repository containes:
+
+- **The code of the AI model (XGboost)** used to collect feedback from real users with the aim of identifying and addressing fairness issues in AI-assisted loan application decisions. The code includes the preprocessing pipeline for the *Home Credit Default Risk* dataset (https://www.kaggle.com/competitions/home-credit-default-risk/data), model training procedures, and the preparation of the data shown to participants during the feedback collection process.
   
-- code of the analysis, namely how we integrated participants' feedback and evaluated fairness and accuracy,
+- **The analysis code**, including the methods used to integrate participants' feedback into the machine learning workflow and evaluate the resulting impact on model fairness and predictive performance.
 
-- collected data from participants and any code processing it.
+- **The datasets collected from participants**, together with the scripts used for data processing, analysis, and visualisation.
 
-Let's see the breakdown of the contents in this repository: 
-## data
-The folder "data" contains 4 folders:
+The following sections provide an overview of the contents of this repository. 
+## data/
+This folder contains 4 sub-folders:
 
-### HomeCreditDataset
-The following files were downloaded from https://www.kaggle.com/competitions/home-credit-default-risk/data (**Please note** that you need to download these files from this link and add them into this forlder before running any code. These files were exceeding the size limits of Github and could not be tracked.)
+### HomeCreditDataset/
+Before running any code, you must create this folder and download the following files from https://www.kaggle.com/competitions/home-credit-default-risk/data.
+
 - **application_train.csv**: training set that includes the TARGET variable
 - **application_test.csv**: test set that does not include the TARGET variable
 
-### collected_data 
-The collected data from the user study and some code for cleaning them can be found here.
+### collected_data /
+This folder contains the data collected during the user study, together with scripts for cleaning and preprocessing the data.
 - **prolific_export_demographics.csv**: this file contains the participants' demographics export from Prolific
-- **LOGS**: each pair of .csv and .log files correspond to a single participants and are named after the unique (anonymized) Prolific ID of the participants. The logs contain the weights-related interactions. The .csv files contain all the interactions of the participants with the user interface. More specifically the firing of the following functions is recorded in the .csv files:
+- **LOGS**: each pair of .csv and .log files corresponds to a single participant and is named using that participant's unique anonymised Prolific ID. The .log files contain records of participant interactions related to feature weights, while the .csv files contain a complete record of participants' interactions with the user interface. Specifically, the .csv files record the execution of the following callback functions:
     - select\_applications:  Select an application
     - select\_reject\_application: Give rating and weight (if desired)
     - apply\_refine\_search: Filter for an attribute
@@ -30,32 +33,32 @@ The collected data from the user study and some code for cleaning them can be fo
     - similar\_application: View Similar applications
     - Clicked-on-Causal-Graph-Node: Select Causal Graph Node.
 
-### processed_data
-Various files containing processed data and some code for cleaning them can be found here.
-- **feedback.ipynb**: code to retrieve participants feedback from logs, clean and preprocess it, and create statistics about participants' interactions with the UI
-- **demographics.ipynb**: code to create statistics about participants' demographics available through Prolific.
+### processed_data/
+This folder contains processed datasets and scripts used for data cleaning and preprocessing.
+- **feedback.ipynb**: Code for extracting participant feedback from log files, cleaning and preprocessing the data, and generating descriptive statistics on participants' interactions with the user interface.
+- **demographics.ipynb**: Code for generating summary statistics on participants' demographic characteristics using demographic information collected through Prolific.
 
-### results
-Any file resulting from the analysis of collected data organized subfolders based on the approach of integrating feedback and retraining the model can be found here.
+### results/
+This folder contains all files generated during the analysis of the collected data. The contents are organised into subfolders according to the feedback integration and model retraining approach used.
 
-## code
-The folder "code" contains 3 folders: 
+## code/
+This folder contains 3 sub-folders: 
 
-### dataset_model
-Code for the dataset preprocessing and the AI model can be found here. The following notebooks should be run in the provided order.
+### dataset_model/
+This folder contains the code used for dataset preprocessing and machine learning model development. The notebooks should be executed in the order listed below.
 
-1. **Data_Preprocessing.ipynb**: This notebook contains the code for the preprocessing of the "Home Credit Default Risk" data before the training of the model.
-2. **AI_Model_Training.ipynb**: This notebook contains the code for training the AI Model based on the preprocessed data and predicting the outcome of the test set (i.e., the 1,000 loan applications shown to participants through the UI).
-3. **Data_CausalAnalysis.ipynb**: This notebook contains the code for the causal analysis of the test set.
-4. **TestSetInfo_Preparation.ipynb**: This notebook contains the code for preparing the applications-related information for the test set that was shown to participants through the UI prototype.
-5. **EvaluationTestSetInfo.ipynb**: This notebook contains information (calculation of base rates) about the test data used to evaluate the models.
+1. **Data_Preprocessing.ipynb**: This notebook contains the code used to preprocess the *Home Credit Default Risk* dataset prior to model training.
+2. **AI_Model_Training.ipynb**: This notebook contains the code used to train the AI model on the preprocessed dataset and generate predictions for the test set, consisting of the 1,000 loan applications presented to participants through the user interface.
+3. **Data_CausalAnalysis.ipynb**: This notebook contains the code used to perform a causal analysis of the test set.
+4. **TestSetInfo_Preparation.ipynb**: This notebook contains the code used to prepare the application-related information for the test set presented to participants through the user interface.
+5. **EvaluationTestSetInfo.ipynb**: This notebook code for calculating base rates and other summary statistics for the test dataset used to evaluate the models.
 
-### analysis
-This contains the code for the Analysis. The following notebooks should be run in the provided order.
+### analysis/
+This folder contains the code used for the analysis. The notebooks should be executed in the order listed below.
 
-1. **FeedbackIntegration_Training.ipynb**: This notebook contains the code for integrating participants' feedback, retraining the AI Model, and evaluating fairness and accuracy before and after the integration of feedback.  
-2. **FeedbackIntegration_Analysis.ipynb**: This notebook contains the code for analysing the results from the integration of participants' feedback.
+1. **FeedbackIntegration_Training.ipynb**: This notebook contains the code used to integrate participants' feedback into the machine learning workflow, retrain the AI model, and evaluate fairness and predictive performance before and after feedback integration. 
+2. **FeedbackIntegration_Analysis.ipynb**: This notebook contains the code used to analyse the results of integrating participants' feedback into the machine learning model.
 3. **biasMitigation_vs_HumanFeedback.ipynb**: This notebook contains the code for calculating fairness of the model afer applying a bias mitigation algorithm (aif360 reweighing (label massaging) preprocessing).
 
-### utils
-Various files with python code used for the training and analysis.
+### utils/
+This folder contains Python utility modules used throughout the project for model training, data processing, and analysis.
